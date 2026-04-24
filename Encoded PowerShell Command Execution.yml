@@ -1,0 +1,30 @@
+title: EncodedCommand Powershell Execution
+id: db5916f-7f71-496b-8fae-9b514d87d1bd
+status: Test  
+description: >
+   Detects encoded PowerShell usage
+
+references:
+    - <link to documentation / blog / attack technique>
+    - <optional additional references>
+
+tags:
+    - attack.execution         # e.g., attack.execution
+    - attack.t1509  # e.g., attack.t1059
+    - attack.encoeded commandline # optional readable name
+
+logsource:
+    product: windows
+    service: sysmon
+    category: process_creation
+
+detection:
+    selection:
+        ParentImage|contains: "EncodedCommand"
+
+    condition: selection
+
+falsepositives:
+    - Legit automation scripts
+
+level: High

@@ -1,0 +1,30 @@
+title: Registry Run 
+id: <uuid>  # generate using uuidgen
+status: experimental  # experimental | test | stable
+description: >
+    Detect startup persistence
+
+references:
+    - <link to documentation / blog / attack technique>
+    - <optional additional references>
+
+
+
+tags:
+    - attack.Persistence   # e.g., attack.execution
+    - attack.T1547.001  # e.g., attack.t1059
+
+logsource:
+    product: windows 
+    service: sysmon 
+    category: Set_value
+
+detection:
+    selection:
+        TargetObject|contains: "Run"
+   
+
+    condition: selection
+
+
+level:  high 

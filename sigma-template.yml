@@ -1,0 +1,38 @@
+title: <Short clear detection name>
+id: <uuid>  # generate using uuidgen
+status: experimental  # experimental | test | stable
+description: >
+    <What does this detect? Keep it clear and concise.>
+
+references:
+    - <link to documentation / blog / attack technique>
+    - <optional additional references>
+
+author: <your name / handle>
+date: <YYYY-MM-DD>
+modified: <YYYY-MM-DD>
+
+tags:
+    - attack.<tactic>         # e.g., attack.execution
+    - attack.<technique_id>   # e.g., attack.t1059
+    - attack.<technique_name> # optional readable name
+
+logsource:
+    product: <windows / linux / okta / aws / azure>
+    service: <sysmon / security / okta / cloudtrail>
+    category: <optional: process_creation / authentication / etc.>
+
+detection:
+    selection:
+        <field_name>: <value or condition>
+        # Example:
+        # Image|endswith: '\powershell.exe'
+        # CommandLine|contains: 'EncodedCommand'
+
+    condition: selection
+
+falsepositives:
+    - <legitimate admin activity>
+    - <automation tools>
+
+level: <low | medium | high | critical>

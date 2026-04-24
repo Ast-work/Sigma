@@ -1,0 +1,2 @@
+SPL query :
+source=WinEventLog:Security AND (Image="*\\powershell.exe" AND CommandLine="*whoami*")

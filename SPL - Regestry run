@@ -1,0 +1,1 @@
+source=WinEventLog:Microsoft-Windows-Sysmon/Operational AND sourcetype=XmlWinEventLog:Microsoft-Windows-Sysmon/Operational AND TargetObject="*Run*"

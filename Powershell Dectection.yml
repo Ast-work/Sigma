@@ -1,0 +1,39 @@
+title: Powershell Detection in CommandLine
+id: d48db114-3935-4e56-b989-0344fe36c4b9
+status:  test
+description: >
+    It will detect  abuse powershell run on in commandline . 
+
+
+references:
+    - https://www.atomicredteam.io/docs/atomics/T1059.001#description-the-atomictestharnesses-module-must-be-installed-and-out-athpowershellcommandlineparameter-must-be-exported-in-the-module
+
+author: Jhon Doe
+date: 20/02/2026
+modified: #none
+
+tags:
+    - attack.execution      # e.g., attack.execution
+    - attack.t1059.01  # e.g., attack.t1059
+    - attack.PowerShell
+
+# optional readable name
+
+logsource:
+    product: windows 
+    service: sysmon 
+    category: process_creation
+
+detection:
+    selection:
+        <field_name>: <value or condition>
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains : 'whoami'
+      
+    condition: selection
+
+falsepositives:
+    -  Admin scripts
+    - 
+
+level: medium
